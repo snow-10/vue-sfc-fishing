@@ -1,22 +1,21 @@
 <script setup>
 import { ref } from 'vue'
 
-// 建立一個長度為 10 的響應式陣列，用來存放輸入的追蹤碼
+// 建立長度為 10 的響應式陣列存放輸入的號碼
 const trackingNumbers = ref(Array(10).fill(''))
 
-// 過濾非數字的輸入
+// 防止非數字的輸入
 const filterNumbers = (index) => {
   trackingNumbers.value[index] = trackingNumbers.value[index].replace(/[^0-9]/g, '')
 }
 
-// 清除重填
+// 清除輸入區
 const clearInputs = () => {
   trackingNumbers.value = Array(10).fill('')
 }
 
-// 確認送出
+// 送出搜尋
 const submitForm = () => {
-  // 過濾掉空白的輸入框
   const validNumbers = trackingNumbers.value.filter(num => num.trim() !== '')
 
   if (validNumbers.length === 0) {

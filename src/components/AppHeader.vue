@@ -1,5 +1,4 @@
 <script setup>
-// Header 目前為純靜態展示，不需特別的 JS 邏輯
 </script>
 
 <template>

@@ -11,7 +11,6 @@ import PackageTracker from './components/PackageTracker.vue'
 </template>
 
 <style>
-/* 這裡不加 scoped，作為全域樣式 */
 * {
     box-sizing: border-box;
     margin: 0;
