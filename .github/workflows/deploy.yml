@@ -1,0 +1,48 @@
+# 告訴機器人這個工作流程的名稱
+name: Deploy static content to Pages
+
+on:
+  # 當有程式碼推送到 main 分支時，觸發這個機器人
+  push:
+    branches: ['main'] # 如果你的主分支叫 master，請改成 master
+
+# 設定權限
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# 允許同一時間只有一個發布任務在進行
+concurrency:
+  group: 'pages'
+  cancel-in-progress: true
+
+jobs:
+  # 發布的工作內容
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: 'npm'
+      - name: Install dependencies
+        run: npm ci
+      - name: Build
+        run: npm run build
+      - name: Setup Pages
+        uses: actions/configure-pages@v4
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          # 將 dist 資料夾（打包後的成品）上傳
+          path: './dist'
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
